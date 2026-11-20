@@ -5,7 +5,7 @@
 # and for the benefit of international users.
 ARG REGISTRY=docker.io/library
 
-FROM $REGISTRY/maven:3.6.3-openjdk-17-slim AS build
+FROM $REGISTRY/maven:3.10.0-amazoncorretto-17 AS build
 
 WORKDIR /cti4j2-ce
 COPY cti4j2-ce/src/ src/
@@ -136,7 +136,7 @@ RUN mvn clean package -Dmaven.test.skip=true
 #     && apt install -y curl
 
 # RHEL, less vulnerable, but may lead to compatibility issues
-FROM $REGISTRY/eclipse-temurin:17.0.17_10-jre-ubi10-minimal
+FROM $REGISTRY/eclipse-temurin:17.0.21.1_2-jre-ubi10-minimal
 RUN microdnf update -y \
     && microdnf upgrade \
     && microdnf clean all \
