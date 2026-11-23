@@ -1,3 +1,9 @@
+## 1.4.5 (2026-11-23)
+
+### Bug Fixes
+
+* resolve java4shell vulnerability c3b6374
+
 ## 1.0.0 (2026-11-06)
 
 ### Bug Fixes
