@@ -87,7 +87,7 @@ spec:
             - containerPort: {{ .Values.opensearch.port }}
 
           volumeMounts:
-            - mountPath: /usr/share/opensearchsearch/data
+            - mountPath: /usr/share/opensearch/data
               name: data
             - mountPath: /opt/snapshots
               name: snapshots
