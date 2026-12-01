@@ -1,3 +1,9 @@
+## 1.4.6 (2026-12-01)
+
+### Bug Fixes
+
+* update helm chart to persist data due to typo e57e703
+
 ## 1.4.5 (2026-11-23)
 
 ### Bug Fixes
