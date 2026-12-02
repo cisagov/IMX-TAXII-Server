@@ -1,3 +1,10 @@
+## 1.4.8 (2026-12-02)
+
+### Bug Fixes
+
+* patch all vulns no breaking changes ad18e76
+* uv sync --upgrade at root 76195fa
+
 ## 1.4.7 (2026-12-02)
 
 ### Bug Fixes
