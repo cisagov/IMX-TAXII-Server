@@ -1,3 +1,9 @@
+## 1.4.7 (2026-12-02)
+
+### Bug Fixes
+
+* remove reference to missing collection fdd302c
+
 ## 1.4.6 (2026-12-01)
 
 ### Bug Fixes
