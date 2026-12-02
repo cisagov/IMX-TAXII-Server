@@ -1,5 +1,16 @@
+expose:
+  type: route
+  gateway:
+    name: ""
+    namespace: ""
+  ingress:
+    annotations: {}
+    className: ""
+    tls:
+      enabled: false
+
 secrets:
-  create: "false"
+  create: false
   clientPassword: ""
   taxiiPassword: ""
 
@@ -24,6 +35,13 @@ service:
   port: 8080
   targetPort: 8080
 
+dataStorageSize: 10Gi
+storageClassName: ""
+
 tag: v1.3.4
+host: ""
+tlsSecretName: taxii-proxy-tls
+
+# Deprecated: set host instead. Still used when host is empty.
 ingress:
   host: ""
