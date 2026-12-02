@@ -81,15 +81,6 @@
 					"writers": [
 						"imx-git-mirror"
 					]
-				},
-				{
-					"cId": "13a10b50-6056-4a2e-ac63-4e4a85f262bc",
-					"readers": [
-						"imx-user"
-					],
-					"writers": [
-						"imx-git-mirror"
-					]
 				}
 			]
 		}
