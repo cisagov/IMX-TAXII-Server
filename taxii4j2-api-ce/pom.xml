@@ -27,7 +27,7 @@
 		<dependency>
 			<groupId>org.glassfish.jersey.containers</groupId>
 			<artifactId>jersey-container-servlet-core</artifactId>
-			<version>3.1.5</version>
+			<version>3.1.12</version>
 		</dependency>
 		<!-- https://mvnrepository.com/artifact/org.glassfish.hk2/hk2 -->
 		<dependency>
@@ -39,12 +39,12 @@
 		<dependency>
 			<groupId>org.bouncycastle</groupId>
 			<artifactId>bcpkix-jdk18on</artifactId>
-			<version>1.84</version>
+			<version>1.85</version>
 		</dependency>
 		<dependency>
 			<groupId>junit</groupId>
 			<artifactId>junit</artifactId>
-			<version>4.13.1</version>
+			<version>4.13.2</version>
 			<scope>test</scope>
 		</dependency>
 <!--		<dependency>

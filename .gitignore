@@ -22,3 +22,4 @@ keystore
 .vscode/
 .sonarlint/
 .metadata/
+**/*.versionsBackup

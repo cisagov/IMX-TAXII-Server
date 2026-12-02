@@ -75,7 +75,6 @@ gitleaks:
 
 trivy-fs:
   extends: .trivy-maven
-  allow_failure: true
 
 trivy-sbom:
   extends: .trivy-maven
