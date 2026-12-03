@@ -40,8 +40,6 @@ dashboard:
   host: dashboards.example.com
 ```
 
-With the chart's defaults, Dashboards has no login. Anyone who can reach its hostname can read and change the database. Only turn it on where access to that hostname is restricted some other way.
-
 ### Passwords
 
 The pods read their passwords from a Secret named `taxii-server-secrets`. Either create that Secret yourself, or let the chart create it:

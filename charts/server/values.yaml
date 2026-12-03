@@ -19,8 +19,6 @@ secrets:
   taxiiPassword: ""
 
 dashboard:
-  # OpenSearch Dashboards is only deployed and exposed when this is true.
-  # It has no login while disableSecurity is "true".
   enabled: false
   app: opensearch-dashboard
   name: opensearch-dashboard
