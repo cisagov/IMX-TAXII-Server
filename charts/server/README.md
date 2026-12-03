@@ -24,11 +24,23 @@ The version is set separately with `tag`, for example `server.tag`. Change it if
 | Setting | What it is for | Example |
 |---|---|---|
 | `server.host` | The TAXII server | `taxii.example.com` |
-| `dashboard.host` | OpenSearch Dashboards | `dashboards.example.com` |
+| `dashboard.host` | OpenSearch Dashboards, when enabled | `dashboards.example.com` |
 
 Each hostname must already point at your cluster in DNS. The chart does not create DNS records.
 
 `ingress.host` is the old name for `server.host`. It still works when `server.host` is empty.
+
+### OpenSearch Dashboards (optional)
+
+OpenSearch Dashboards is a web interface for looking at the database. It is not installed unless you turn it on:
+
+```yaml
+dashboard:
+  enabled: true
+  host: dashboards.example.com
+```
+
+With the chart's defaults, Dashboards has no login. Anyone who can reach its hostname can read and change the database. Only turn it on where access to that hostname is restricted some other way.
 
 ### Passwords
 
@@ -43,7 +55,7 @@ secrets:
 
 ## Choosing how the server is reached
 
-`expose.type` selects what the chart creates to make the TAXII server and OpenSearch Dashboards reachable from outside the cluster.
+`expose.type` selects what the chart creates to make the TAXII server reachable from outside the cluster. It applies to OpenSearch Dashboards too, when that is enabled.
 
 | `expose.type` | What is created | Use it on |
 |---|---|---|
@@ -64,7 +76,7 @@ expose:
 
 Leave `className` empty to use the cluster's default ingress class.
 
-With `tls.enabled`, each Ingress uses a TLS Secret that must already exist. The chart does not create it. The Secret names are set with `server.tlsSecretName` (default `taxii-server-tls`) and `dashboard.tlsSecretName` (default `dashboard-tls`).
+With `tls.enabled`, each Ingress uses a TLS Secret that must already exist. The chart does not create it. The Secret names are set with `server.tlsSecretName` (default `taxii-server-tls`) and, if Dashboards is enabled, `dashboard.tlsSecretName` (default `dashboard-tls`).
 
 ### Gateway
 
@@ -127,4 +139,4 @@ expose:
 
 Set it at least as high as the `max_content_length` your API roots advertise. Other ingress controllers use different annotations for the same limit. Check the documentation for yours.
 
-Annotations apply to both Ingresses the chart creates.
+Annotations apply to every Ingress the chart creates.
