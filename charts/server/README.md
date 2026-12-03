@@ -88,6 +88,33 @@ expose:
 
 The Gateway must already exist, and must allow routes from the namespace this chart is installed in. Leave `namespace` empty if the Gateway is in the same namespace as the chart. TLS is set up on the Gateway, not in this chart.
 
+## Service type
+
+The TAXII server has a Kubernetes Service, which is how other things inside the cluster find it. OpenSearch Dashboards has one too, when it is enabled. Each has its own setting for the type:
+
+| Setting | What it is for |
+|---|---|
+| `server.type` | The TAXII server |
+| `dashboard.type` | OpenSearch Dashboards, when enabled |
+
+Both accept the same values:
+
+| Value | What it does |
+|---|---|
+| `NodePort` (default) | Reachable inside the cluster, and also on a port opened on every node |
+| `ClusterIP` | Reachable only inside the cluster |
+
+```yaml
+server:
+  type: ClusterIP
+dashboard:
+  type: ClusterIP
+```
+
+`ClusterIP` is enough when the server is reached through an OpenShift Route, and with most ingress controllers. A few ingress controllers need `NodePort`. Check the documentation for yours.
+
+The database Service is always `ClusterIP`.
+
 ## Storage
 
 The chart asks for three disks. Each one uses the cluster's default storage class unless you name another.
