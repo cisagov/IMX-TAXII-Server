@@ -70,6 +70,22 @@ expose:
 
 The Gateway must already exist, and must allow routes from the namespace this chart is installed in. Leave `namespace` empty if the Gateway is in the same namespace as the chart. TLS is set up on the Gateway, not in this chart.
 
+## Service type
+
+The proxy has a Kubernetes Service, which is how other things inside the cluster find it. `service.type` sets its type.
+
+| `service.type` | What it does |
+|---|---|
+| `NodePort` (default) | Reachable inside the cluster, and also on a port opened on every node |
+| `ClusterIP` | Reachable only inside the cluster |
+
+```yaml
+service:
+  type: ClusterIP
+```
+
+`ClusterIP` is enough when the proxy is reached through an OpenShift Route, and with most ingress controllers. A few ingress controllers need `NodePort`. Check the documentation for yours.
+
 ## Storage
 
 The proxy keeps its SQLite database on one disk. It uses the cluster's default storage class unless you name another.
