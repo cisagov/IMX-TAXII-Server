@@ -12,7 +12,8 @@ hooks = [
   { id = "trailing-whitespace" },
   { id = "end-of-file-fixer" },
   { id = "mixed-line-ending" },
-  { id = "check-yaml" },
+  # Helm templates contain Go template syntax and are not parseable as YAML.
+  { id = "check-yaml", exclude = "^charts/[^/]+/templates/" },
   { id = "check-json" },
   { id = "check-toml" },
   { id = "check-xml" },
