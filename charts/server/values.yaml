@@ -32,6 +32,7 @@ dashboard:
   port: 5601
   host: ""
   tlsSecretName: dashboard-tls
+  type: NodePort
   disableSecurity: "true"
 
 opensearch:
