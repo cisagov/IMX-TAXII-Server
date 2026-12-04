@@ -1,3 +1,9 @@
+## 1.4.9 (2026-12-04)
+
+### Bug Fixes
+
+* move github mirror configurations to helm values.yaml fef8e30
+
 ## 1.4.8 (2026-12-02)
 
 ### Bug Fixes

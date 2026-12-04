@@ -165,3 +165,21 @@ expose:
 Set it at least as high as the `max_content_length` your API roots advertise. Other ingress controllers use different annotations for the same limit. Check the documentation for yours.
 
 Annotations apply to every Ingress the chart creates.
+
+## Github mirroring
+
+The TAXII server by default will mirror publicly available STIX objects and schemas from several GitHub repositories. These can be removed by overriding the server.mirrors and server.schemaMirrors configurations with blank values. 
+
+```yaml
+server:
+  mirrors:
+  schemaMirrors:
+```
+
+Due to the size of the repositories, if they are to be mirrored, provide a Github API token in the secrets.githubToken configuration.
+
+The repositories from which objects are mirrored are:
+- https://github.com/oasis-open/cti-stix-common-objects.git
+- https://github.com/opencybersecurityalliance/oca-iob.git
+- https://github.com/mitre-attack/attack-stix-data.git
+- https://github.com/MBCProject/mbc-stix2.1.git
