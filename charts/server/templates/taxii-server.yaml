@@ -42,7 +42,7 @@ spec:
               mountPath: /opt/schema
           args:
             {{- toYaml .Values.server.mirrors | nindent 12 }}
-            {{- toYaml .Values.server.schemMirrors | nindent 12 }}
+            {{- toYaml .Values.server.schemaMirrors | nindent 12 }}
 
           env:
             - name: A1_HOST
