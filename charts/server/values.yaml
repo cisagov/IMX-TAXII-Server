@@ -62,7 +62,7 @@ server:
   a1Host: ""
   a1User: ""
   host: ""
-  image: ""
+  image: ghcr.io/cisagov/imx-taxii-server/server
   imagePullPolicy: Always
   name: taxii-server
   podSecurityContext: {}
@@ -73,7 +73,7 @@ server:
   schemaStorageSize: 10Gi
   securityContext: {}
   storageClassName: ""
-  tag: v1.3.4
+  tag: v1.4.8
   targetPort: 9443
   tlsSecretName: taxii-server-tls
   type: NodePort
@@ -84,7 +84,7 @@ server:
 
 validator:
   app: stix2-validator
-  image: ""
+  image: ghcr.io/cisagov/imx-taxii-server/stix2-validator
   imagePullPolicy: Always
   name: stix2-validator
   podSecurityContext: {}
@@ -92,7 +92,7 @@ validator:
   replicaCount: 1
   resources: {}
   securityContext: {}
-  tag: v1.3.4
+  tag: v1.4.8
   url: http://localhost:5000/
 
 # Deprecated: set server.host instead. Still used when server.host is empty.
