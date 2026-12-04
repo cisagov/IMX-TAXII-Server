@@ -29,27 +29,146 @@ for validation of STIX 2.1 objects against published schemas.
 
 ## Prerequisites
 
-The IMX TAXII server runs in a docker container. **Docker** and **docker compose**
-must be installed to build and run the server.  All other requirements
-will be downloaded by the build process.
+What you need depends on how you run the IMX TAXII server.
 
-Remote debugging can be enabled within the TAXII server container. Using 
-remote debugging requires installing **Java** and the IDE of your choice.
+### Helm
+
+- A **Kubernetes** or **OpenShift** cluster
+- **kubectl** (or **oc**), connected to the cluster
+- **Helm** 3.8 or later
+- A hostname for the server that points at the cluster in DNS
+
+### Docker Compose
+
+- **Docker** and **Docker Compose**
+
+All other requirements will be downloaded by the build process.
+
+### Remote debugging (optional)
+
+Remote debugging can be enabled within the TAXII server container.
+Using it requires:
+
+- **Java**
+- The IDE of your choice
 
 ## Deployment
+
+Each release publishes container images and Helm charts to the
+GitHub Container Registry. There are two ways to run the server:
+
+| Method | Use it for |
+| ------ | ---------- |
+| [Helm](#deploy-with-helm) | Installing on Kubernetes or OpenShift, using the published images |
+| [Docker Compose](#deploy-with-docker-compose) | Running on one host, building the images from source |
+
+### Published images and charts
+
+| What | Address |
+| ---- | ------- |
+| TAXII server image | `ghcr.io/cisagov/imx-taxii-server/server` |
+| stix2-validator image | `ghcr.io/cisagov/imx-taxii-server/stix2-validator` |
+| TAXII proxy image | `ghcr.io/cisagov/imx-taxii-server/proxy` |
+| TAXII server Helm chart | `oci://ghcr.io/cisagov/imx-taxii-server/charts/taxii-server` |
+| TAXII proxy Helm chart | `oci://ghcr.io/cisagov/imx-taxii-server/charts/taxii-proxy` |
+
+The images and the charts are public, so no login is needed to
+download them. For example:
+
+```sh
+docker pull ghcr.io/cisagov/imx-taxii-server/server:v<version>
+```
+
+### Deploy with Helm
+
+The `taxii-server` chart installs the TAXII server, the stix2-validator,
+and an OpenSearch database.
+
+**1. Write your settings.** Create a file named `my-values.yaml`:
+
+```yaml
+expose:
+  type: ingress
+
+server:
+  host: taxii.example.com
+  tag: v<version>
+
+validator:
+  tag: v<version>
+
+secrets:
+  create: true
+  opensearchPassword: "..."
+  taxiiPassword: "..."
+```
+
+| Setting | What to put there |
+| ------- | ----------------- |
+| `expose.type` | How the server is reached from outside the cluster: `route` on OpenShift (the default), `ingress` with an ingress controller, `gateway` with the Gateway API |
+| `server.host` | The hostname for the TAXII server |
+| `server.tag`, `validator.tag` | The version of the TAXII server and stix2-validator images to run. Use the same release for both |
+| `secrets.opensearchPassword` | A new password for the database the chart installs. Use at least 8 characters, with upper and lower case letters, a number, and a symbol |
+| `secrets.taxiiPassword` | A new password for the `imx-admin` user. See [`TAXII_PASSWORD`](#taxii_password) |
+
+The server mirrors objects and schemas from public GitHub repositories.
+GitHub limits how often this can be done without a token, so it is best
+to also set `secrets.githubToken` to a GitHub API token.
+See [`GITHUB_TOKEN`](#github_token).
+
+**2. Install the chart.**
+
+```sh
+helm install taxii-server oci://ghcr.io/cisagov/imx-taxii-server/charts/taxii-server --version <version> -f my-values.yaml
+```
+
+This installs into the namespace `kubectl` is currently using.
+Add `--namespace <name> --create-namespace` to use a different one.
+
+**3. Check that it started.**
+
+```sh
+kubectl get pods
+```
+
+When every pod shows `Running`, the server is reachable at the hostname
+you set in `server.host`. Log in as `imx-admin` with the password you set
+in `secrets.taxiiPassword`.
+
+Inside the cluster, other applications in the same namespace
+(such as [IMX](https://github.com/cisagov/IMX)) can reach the server at
+`http://taxii-server:9443/`.
+
+To change a setting, edit `my-values.yaml` and run the command below.
+To move to a newer release, also change the `tag` values and `--version`.
+
+```sh
+helm upgrade taxii-server oci://ghcr.io/cisagov/imx-taxii-server/charts/taxii-server --version <version> -f my-values.yaml
+```
+
+To remove the server, run `helm uninstall taxii-server`. This also deletes
+the database and its data.
+
+See [charts/server/README.md](charts/server/README.md) for more settings,
+including storage sizes, request size limits, and OpenSearch Dashboards.
+
+The TAXII proxy has its own chart, installed the same way.
+See [charts/proxy/README.md](charts/proxy/README.md) for its settings.
+
+### Deploy with Docker Compose
 
 This module binds together all submodules developed by CISA
 and provides everything necessary for deploying a TAXII server.
 
 The repository root contains a `docker-compose.yml` file and an example
-environment file. Copy the `.env.example` file to `.env`, and edit 
+environment file. Copy the `.env.example` file to `.env`, and edit
 to update the required values. See the [Customization](#customization)
 section for specific values to update.
 
 Build the images and start the server by running the following commands.
 
 ```
-docker compose build 
+docker compose build
 docker compose up -d
 ```
 
