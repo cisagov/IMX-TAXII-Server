@@ -41,28 +41,8 @@ spec:
             - name: schema
               mountPath: /opt/schema
           args:
-            - '--root'
-            - cti-stix-common-objects/root-collections.json
-            - '--mirror'
-            - cti-stix-common-objects/essentials.json
-            - "--root"
-            - "oca-iob/root-collections.json"
-            - "--mirror"
-            - "oca-iob/essentials.json"
-            - "--mirror"
-            - "oca-iob/schemas.json"
-            - "--root"
-            - "mitre-attack/root-collections.json"
-            - "--mirror"
-            - "mitre-attack/essentials.json"
-            - "--root"
-            - "malware-behavior-catalog/root-collections.json"
-            - "--mirror"
-            - "malware-behavior-catalog/essentials.json"
-            - '--schema'
-            - infos/cti-stix-common-objects.json
-            - '--schema'
-            - infos/oca-iob.json
+            {{- toYaml .Values.server.mirrors | nindent 12 }}
+            {{- toYaml .Values.server.schemMirrors | nindent 12 }}
 
           env:
             - name: A1_HOST

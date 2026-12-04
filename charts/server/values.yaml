@@ -64,12 +64,42 @@ server:
   host: ""
   image: ""
   imagePullPolicy: Always
+  mirrors:
+    # Mirror from https://github.com/oasis-open/cti-stix-common-objects.git
+    - '--root'
+    - cti-stix-common-objects/root-collections.json
+    - '--mirror'
+    - cti-stix-common-objects/essentials.json
+    # Mirror from https://github.com/opencybersecurityalliance/oca-iob.git
+    - "--root"
+    - "oca-iob/root-collections.json"
+    - "--mirror"
+    - "oca-iob/essentials.json"
+    - "--mirror"
+    - "oca-iob/schemas.json"
+    # Mirror from https://github.com/mitre-attack/attack-stix-data.git
+    - "--root"
+    - "mitre-attack/root-collections.json"
+    - "--mirror"
+    - "mitre-attack/essentials.json"
+    # Mirror from https://github.com/MBCProject/mbc-stix2.1.git
+    - "--root"
+    - "malware-behavior-catalog/root-collections.json"
+    - "--mirror"
+    - "malware-behavior-catalog/essentials.json"
   name: taxii-server
   podSecurityContext: {}
   port: 9443
   replicaCount: 1
   resources: {}
   schemaDir: /tmp/schema
+  schemaMirrors:
+    # Mirror from https://github.com/oasis-open/cti-stix-common-objects.git
+    - '--schema'
+    - infos/cti-stix-common-objects.json
+    # Mirror from https://github.com/opencybersecurityalliance/oca-iob.git
+    - '--schema'
+    - infos/oca-iob.json
   schemaStorageSize: 10Gi
   securityContext: {}
   storageClassName: ""
