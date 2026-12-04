@@ -94,10 +94,10 @@ server:
   resources: {}
   schemaDir: /tmp/schema
   schemaMirrors:
-	# Mirror from https://github.com/oasis-open/cti-stix-common-objects.git
+    # Mirror from https://github.com/oasis-open/cti-stix-common-objects.git
     - '--schema'
     - infos/cti-stix-common-objects.json
-	# Mirror from https://github.com/opencybersecurityalliance/oca-iob.git
+    # Mirror from https://github.com/opencybersecurityalliance/oca-iob.git
     - '--schema'
     - infos/oca-iob.json
   schemaStorageSize: 10Gi
