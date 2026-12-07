@@ -1,3 +1,4 @@
+{{- if .Values.opensearch.enabled }}
 ---
 
 kind: PersistentVolumeClaim
@@ -119,3 +120,4 @@ spec:
   selector:
    app: {{ .Values.opensearch.app }}
 ---
+{{- end}}
