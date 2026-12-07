@@ -36,6 +36,7 @@ dashboard:
   disableSecurity: "true"
 
 opensearch:
+  enabled: true
   app: opensearch
   bootstrapMemoryLock: "true"
   dataStorageSize: 50Gi
