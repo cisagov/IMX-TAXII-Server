@@ -1,3 +1,9 @@
+## 1.4.10 (2026-12-07)
+
+### Bug Fixes
+
+* add cond for opensearch for external service support 6c8cf78
+
 ## 1.4.9 (2026-12-04)
 
 ### Bug Fixes
