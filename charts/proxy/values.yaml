@@ -12,6 +12,7 @@ expose:
 secrets:
   create: false
   clientPassword: ""
+  imagePullSecrets: []
   taxiiPassword: ""
 
 name: tie-taxii-proxy

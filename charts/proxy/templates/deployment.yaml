@@ -33,8 +33,10 @@ spec:
     spec:
       securityContext:
         {{- toYaml .Values.podSecurityContext | nindent 8 }}
+      {{- if .Values.secrets.imagePullSecrets }}
       imagePullSecrets:
-        - name: regcred
+        {{- toYaml .Values.secrets.imagePullSecrets | nindent 8 }}
+      {{- end}}
       volumes:
         - name: data
           persistentVolumeClaim:
