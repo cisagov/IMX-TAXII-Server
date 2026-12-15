@@ -35,8 +35,8 @@ spec:
             {{- toYaml .Values.server.securityContext | nindent 12 }}
           resources:
             {{- toYaml .Values.server.resources | nindent 12 }}
-          image: "{{ .Values.server.image}}:{{ .Values.server.tag }}"
-          imagePullPolicy: "{{ .Values.server.imagePullPolicy }}"
+          image: "{{ .Values.server.image.repository }}:{{ .Values.server.image.tag }}"
+          imagePullPolicy: "{{ .Values.server.image.pullPolicy }}"
           volumeMounts:
             - name: target
               mountPath: /target
@@ -113,8 +113,8 @@ spec:
             {{- toYaml .Values.validator.securityContext | nindent 12 }}
           resources:
             {{- toYaml .Values.validator.resources | nindent 12 }}
-          image: "{{ .Values.validator.image}}:{{ .Values.validator.tag }}"
-          imagePullPolicy: "{{ .Values.validator.imagePullPolicy }}"
+          image: "{{ .Values.validator.image.repository }}:{{ .Values.validator.image.tag }}"
+          imagePullPolicy: "{{ .Values.validator.image.pullPolicy }}"
           ports:
             - containerPort: {{ .Values.validator.port }}
           volumeMounts:

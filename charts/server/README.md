@@ -12,12 +12,14 @@ The chart does not know where your TAXII images are stored. Give the address of 
 
 ```yaml
 server:
-  image: registry.example.com/taxii/server
+  image:
+    repository: registry.example.com/taxii/server
 validator:
-  image: registry.example.com/taxii/stix2-validator
+  image:
+    repository: registry.example.com/taxii/stix2-validator
 ```
 
-The version is set separately with `tag`, for example `server.tag`. Change it if your registry holds a different version from the default.
+The version is set separately with `image.tag`, for example `server.image.tag`. Change it if your registry holds a different version from the default.
 
 ### Hostnames
 

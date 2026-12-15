@@ -92,10 +92,12 @@ expose:
 
 server:
   host: taxii.example.com
-  tag: v<version>
+  image:
+    tag: v<version>
 
 validator:
-  tag: v<version>
+  image:
+    tag: v<version>
 
 secrets:
   create: true
@@ -107,7 +109,7 @@ secrets:
 | ------- | ----------------- |
 | `expose.type` | How the server is reached from outside the cluster: `route` on OpenShift (the default), `ingress` with an ingress controller, `gateway` with the Gateway API |
 | `server.host` | The hostname for the TAXII server |
-| `server.tag`, `validator.tag` | The version of the TAXII server and stix2-validator images to run. Use the same release for both |
+| `server.image.tag`, `validator.image.tag` | The version of the TAXII server and stix2-validator images to run. Use the same release for both |
 | `secrets.opensearchPassword` | A new password for the database the chart installs. Use at least 8 characters, with upper and lower case letters, a number, and a symbol |
 | `secrets.taxiiPassword` | A new password for the `imx-admin` user. See [`TAXII_PASSWORD`](#taxii_password) |
 
@@ -140,7 +142,7 @@ Inside the cluster, other applications in the same namespace
 `http://taxii-server:9443/`.
 
 To change a setting, edit `my-values.yaml` and run the command below.
-To move to a newer release, also change the `tag` values and `--version`.
+To move to a newer release, also change the `image.tag` values and `--version`.
 
 ```sh
 helm upgrade taxii-server oci://ghcr.io/cisagov/imx-taxii-server/charts/taxii-server --version <version> -f my-values.yaml
