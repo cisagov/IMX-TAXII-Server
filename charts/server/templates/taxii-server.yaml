@@ -29,6 +29,9 @@ spec:
         - name: schema
           persistentVolumeClaim:
             claimName: schema
+        {{- if .Values.server.extraVolumes }}
+        {{- toYaml .Values.server.extraVolumes | nindent 8 }}
+        {{- end}}
       containers:
         - name: {{ .Values.server.name }}
           securityContext:
@@ -42,6 +45,9 @@ spec:
               mountPath: /target
             - name: schema
               mountPath: /opt/schema
+            {{- if .Values.server.extraVolumeMounts }}
+            {{- toYaml .Values.server.extraVolumeMounts | nindent 12 }}
+            {{- end}}
           args:
             {{- range .Values.server.mirrors }}
             - {{ . | quote }}

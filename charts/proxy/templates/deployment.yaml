@@ -41,6 +41,9 @@ spec:
         - name: data
           persistentVolumeClaim:
             claimName: taxii-proxy-pv-claim
+        {{- if .Values.extraVolumes }}
+        {{- toYaml .Values.extraVolumes | nindent 8 }}
+        {{- end}}
       containers:
         - name: {{ .Values.name }}
           securityContext:
@@ -96,3 +99,6 @@ spec:
           volumeMounts:
             - name: data
               mountPath: /opt/taxii4j2/data
+            {{- if .Values.extraVolumeMounts }}
+            {{- toYaml .Values.extraVolumeMounts | nindent 12 }}
+            {{- end}}

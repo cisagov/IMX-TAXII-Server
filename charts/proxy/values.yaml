@@ -24,6 +24,8 @@ image:
   repository: ghcr.io/cisagov/imx-taxii-server/proxy
   pullPolicy: Always
   tag: v1.4.8
+extraVolumes: []
+extraVolumeMounts: []
 
 uuid: ""
 sqliteUrl: jdbc:sqlite:/opt/taxii4j2/data/taxii4j2.db
