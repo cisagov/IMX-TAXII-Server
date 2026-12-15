@@ -11,10 +11,11 @@ Some settings have no default, because they are different for every install. Set
 The chart does not know where your TAXII proxy image is stored. Give its address, without the version at the end:
 
 ```yaml
-image: registry.example.com/taxii/proxy
+image:
+  repository: registry.example.com/taxii/proxy
 ```
 
-The version is set separately with `tag`. Change it if your registry holds a different version from the default.
+The version is set separately with `image.tag`. Change it if your registry holds a different version from the default.
 
 ### Hostname
 

@@ -33,20 +33,25 @@ spec:
     spec:
       securityContext:
         {{- toYaml .Values.podSecurityContext | nindent 8 }}
+      {{- if .Values.secrets.imagePullSecrets }}
       imagePullSecrets:
-        - name: regcred
+        {{- toYaml .Values.secrets.imagePullSecrets | nindent 8 }}
+      {{- end}}
       volumes:
         - name: data
           persistentVolumeClaim:
             claimName: taxii-proxy-pv-claim
+        {{- if .Values.extraVolumes }}
+        {{- toYaml .Values.extraVolumes | nindent 8 }}
+        {{- end}}
       containers:
         - name: {{ .Values.name }}
           securityContext:
             {{- toYaml .Values.securityContext | nindent 12 }}
           resources:
             {{- toYaml .Values.resources | nindent 12 }}
-          image: "{{ .Values.image }}:{{ .Values.tag }}"
-          imagePullPolicy: "{{ .Values.imagePullPolicy }}"
+          image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
+          imagePullPolicy: "{{ .Values.image.pullPolicy }}"
           args:
             - '--config'
             - proxy.sqlite.properties
@@ -94,3 +99,6 @@ spec:
           volumeMounts:
             - name: data
               mountPath: /opt/taxii4j2/data
+            {{- if .Values.extraVolumeMounts }}
+            {{- toYaml .Values.extraVolumeMounts | nindent 12 }}
+            {{- end}}

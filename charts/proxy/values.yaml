@@ -12,6 +12,7 @@ expose:
 secrets:
   create: false
   clientPassword: ""
+  imagePullSecrets: []
   taxiiPassword: ""
 
 name: tie-taxii-proxy
@@ -19,8 +20,12 @@ app: tie-taxii-proxy
 replicaCount: 1
 podSecurityContext: {}
 resources: {}
-image: ghcr.io/cisagov/imx-taxii-server/proxy
-imagePullPolicy: Always
+image:
+  repository: ghcr.io/cisagov/imx-taxii-server/proxy
+  pullPolicy: Always
+  tag: v1.4.8
+extraVolumes: []
+extraVolumeMounts: []
 
 uuid: ""
 sqliteUrl: jdbc:sqlite:/opt/taxii4j2/data/taxii4j2.db
@@ -38,7 +43,6 @@ service:
 dataStorageSize: 10Gi
 storageClassName: ""
 
-tag: v1.4.8
 host: ""
 tlsSecretName: taxii-proxy-tls
 
