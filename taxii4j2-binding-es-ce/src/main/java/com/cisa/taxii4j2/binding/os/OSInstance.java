@@ -221,7 +221,7 @@ public class OSInstance implements DbBase {
 			if (status == HttpStatus.SC_NOT_FOUND) {
 				throw new NotFoundException(String.format("index \"%s\" not found", index));
 			}
-			throw new ClientErrorException(status, e);
+			throw new ClientErrorException(e.getMessage(), status, e);
 		} catch (IOException e) {
 			throw new InternalServerErrorException(e);
 		}
@@ -238,7 +238,7 @@ public class OSInstance implements DbBase {
 			if (status == HttpStatus.SC_NOT_FOUND) {
 				throw new NotFoundException(String.format("index \"%s\" not found", index));
 			}
-			throw new ClientErrorException(status, e);
+			throw new ClientErrorException(e.getMessage(), status, e);
 		} catch (IOException e) {
 			throw new InternalServerErrorException(e);
 		}
@@ -257,7 +257,7 @@ public class OSInstance implements DbBase {
 //				throw new NotFoundException(String.format("index \"%s\" not found", index));
 				return ts.get();
 			}
-			throw new ClientErrorException(status, e);
+			throw new ClientErrorException(e.getMessage(), status, e);
 		} catch (IOException e) {
 			throw new InternalServerErrorException(e);
 		}
@@ -273,7 +273,7 @@ public class OSInstance implements DbBase {
 			if (status == HttpStatus.SC_NOT_FOUND) {
 				throw new NotFoundException(String.format("index \"%s\" not found", index));
 			}
-			throw new ClientErrorException(status, e);
+			throw new ClientErrorException(e.getMessage(), status, e);
 		} catch (IOException e) {
 			throw new InternalServerErrorException(e);
 		}
@@ -290,7 +290,7 @@ public class OSInstance implements DbBase {
 			if (status == HttpStatus.SC_NOT_FOUND) {
 				throw new NotFoundException(String.format("index \"%s\" not found", index));
 			}
-			throw new ClientErrorException(status, e);
+			throw new ClientErrorException(e.getMessage(), status, e);
 		} catch (IOException e) {
 			throw new InternalServerErrorException(e);
 		}
@@ -323,7 +323,7 @@ public class OSInstance implements DbBase {
 			if (status == HttpStatus.SC_NOT_FOUND) {
 				return Collections.emptyList();
 			}
-			throw new ClientErrorException(status, e);
+			throw new ClientErrorException(e.getMessage(), status, e);
 		} catch (IOException e) {
 			throw new IllegalArgumentException(e);
 		}
@@ -353,7 +353,7 @@ public class OSInstance implements DbBase {
 			if (status == HttpStatus.SC_NOT_FOUND) {
 				return Collections.emptyList();
 			}
-			throw new ClientErrorException(status, e);
+			throw new ClientErrorException(e.getMessage(), status, e);
 		} catch (IOException e) {
 			throw new IllegalArgumentException(e);
 		}
@@ -375,7 +375,7 @@ public class OSInstance implements DbBase {
 			if (status == HttpStatus.SC_NOT_FOUND) {
 				return null;
 			}
-			throw new ClientErrorException(status, e);
+			throw new ClientErrorException(e.getMessage(), status, e);
 		} catch (IOException e) {
 			throw new IllegalArgumentException(e);
 		}
