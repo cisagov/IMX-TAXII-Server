@@ -174,8 +174,8 @@ The TAXII server by default will mirror publicly available STIX objects and sche
 
 ```yaml
 server:
-  mirrors:
-  schemaMirrors:
+  mirrors: []
+  schemaMirrors: []
 ```
 
 Due to the size of the repositories, if they are to be mirrored, provide a Github API token in the secrets.githubToken configuration.
