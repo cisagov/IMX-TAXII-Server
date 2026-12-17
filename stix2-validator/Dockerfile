@@ -24,6 +24,6 @@ RUN python3 -m pip uninstall -y pip && \
 RUN sed -i "s/if instance\[\'type\'\] not in enums.TYPES\:/if instance\[\'type\'\] not in enums.TYPES and instance\[\'type\'\] not in enums.OBSERVABLE_TYPES\:/g" /usr/local/lib/python3.14/site-packages/stix2validator/v21/shoulds.py
 
 # Fix to look for local schemas
-RUN sed -i '/def retrieve_from_filesystem/a\    match = re.match(r"(https://raw.githubusercontent.com/oasis-open/cti-stix2-json-schemas/stix)(2\\.\\d)", schema_path_uri)\n    if match:\n        schema_path_uri = schema_path_uri.replace(match.group(0), os.path.abspath(os.path.dirname(__file__) + "/schemas-" + match.group(2)))' /usr/local/lib/python3.14/site-packages/stix2validator/validator.py
+RUN sed -i '/def retrieve_from_filesystem/a\    match = re.match(r"(https?://raw.githubusercontent.com/oasis-open/cti-stix2-json-schemas/stix)(2\\.\\d)", schema_path_uri)\n    if match:\n        schema_path_uri = schema_path_uri.replace(match.group(0), os.path.abspath(os.path.dirname(__file__) + "/schemas-" + match.group(2)))' /usr/local/lib/python3.14/site-packages/stix2validator/validator.py
 
 ENTRYPOINT [ "python3", "validateEndpoint.py" ]
