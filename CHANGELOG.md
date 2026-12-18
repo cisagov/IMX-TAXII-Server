@@ -1,3 +1,11 @@
+## 1.4.11 (2026-12-18)
+
+### Bug Fixes
+
+* include http urls in mapping to internal validator schemas 7973675
+* limit api root to only letters, numbers and hyphen 98f4f37
+* pass opensearch error message back up to status object 4b85330
+
 ## 1.4.10 (2026-12-07)
 
 ### Bug Fixes
