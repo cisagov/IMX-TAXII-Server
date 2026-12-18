@@ -17,6 +17,7 @@ import java.util.Set;
 import java.util.TreeMap;
 import java.util.TreeSet;
 import java.util.UUID;
+import java.util.regex.Pattern;
 
 import com.cisa.taxii4j2.auth.data.Fragment;
 import com.cisa.taxii4j2.auth.data.Lenient;
@@ -103,8 +104,14 @@ public class DbRootCollectionAdmin extends DbRootCollectionRead implements RootC
 		sandboxIndex = db.localizeIndexName("sandbox");
 	}
 
+	private static final Pattern INVALID_FRAGMENT_CHARS = Pattern.compile("[^A-Za-z0-9\\-]");
+	
 	public Fragment upsertFragment(Fragment fragment, boolean create) {
 		String name = fragment.getFragment();
+		if (INVALID_FRAGMENT_CHARS.matcher(name).find()) {
+			throw new BadRequestException(
+					String.format("ESAdmin.upsertFragent: fragment %s contains invalid characters", name));
+		}
 		try {
 			readFragment(name);
 			if (create) {

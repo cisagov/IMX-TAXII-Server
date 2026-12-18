@@ -325,12 +325,12 @@ public class OSObjects extends ObjectsBase {
 					create(prevObject, scriptId, date_added);
 					return true;
 				} catch (Exception e1) {
-					throw new InternalServerErrorException(e1);
+					throw new InternalServerErrorException(e1.getMessage(), e1);
 				}
 			}
 
 		} catch (Exception e) {
-			throw new InternalServerErrorException(e);
+			throw new InternalServerErrorException(e.getMessage(), e);
 		}
 	}
 
@@ -369,7 +369,7 @@ public class OSObjects extends ObjectsBase {
 					}
 					delete(o, scriptId);
 				} catch (Exception e1) {
-					throw new InternalServerErrorException(e1);
+					throw new InternalServerErrorException(e1.getMessage(), e1);
 				}
 			}
 		});
@@ -402,7 +402,7 @@ public class OSObjects extends ObjectsBase {
 			if (status == HttpStatus.SC_NOT_FOUND) {
 				return Collections.emptyList();
 			}
-			throw new ClientErrorException(status, e);
+			throw new ClientErrorException(e.getMessage(), status, e);
 		} catch (IOException e) {
 			throw new InternalServerErrorException(e);
 		}
