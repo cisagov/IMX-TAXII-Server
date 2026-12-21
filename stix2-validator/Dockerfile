@@ -11,7 +11,7 @@ RUN apk update && apk upgrade
 RUN apk add git
 
 RUN pip3 install --upgrade pip
-RUN pip3 install --force-reinstall -v flask stix2-validator==3.2.0
+RUN pip3 install --force-reinstall -v flask stix2-validator==3.3.2
 RUN pip3 install --upgrade setuptools
 COPY ./validateEndpoint.py ./entrypoint.sh /
 
