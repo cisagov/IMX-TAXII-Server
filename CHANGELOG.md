@@ -1,3 +1,9 @@
+## 1.4.12 (2026-12-21)
+
+### Bug Fixes
+
+* software object validation 74155af
+
 ## 1.4.11 (2026-12-18)
 
 ### Bug Fixes
