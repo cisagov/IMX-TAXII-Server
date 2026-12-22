@@ -329,13 +329,6 @@
 		}
 	},
 	"language-language-content": {
-		"x_17e0445f_bef8_4a09_9af0_afa6def9fb62_created": {
-			"type": "date"
-		},
-		"modified": {
-			"type": "alias",
-			"path": "x_17e0445f_bef8_4a09_9af0_afa6def9fb62_created"
-		}
 	},
 	"markings-marking-definition": {
 		"x_17e0445f_bef8_4a09_9af0_afa6def9fb62_created": {
