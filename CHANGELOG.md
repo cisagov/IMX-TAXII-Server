@@ -1,3 +1,11 @@
+## 1.4.13 (2026-12-22)
+
+### Bug Fixes
+
+* change group LANGUAGE to META to align with STIX specification and 73250e3
+* index language-content contents field as flat_object, it can be an e93302d
+* remove modified alias from language-content 7696a94
+
 ## 1.4.12 (2026-12-21)
 
 ### Bug Fixes
