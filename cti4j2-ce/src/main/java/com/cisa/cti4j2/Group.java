@@ -42,7 +42,7 @@ public enum Group {
 					CommonProperty.OBJECT_MARKING_REFS, CommonProperty.GRANULAR_MARKINGS),
 			EnumSet.of(CommonProperty.CONFIDENCE, CommonProperty.LANG, CommonProperty.DEFANGED,
 					CommonProperty.EXTENSIONS)),
-	LANGUAGE(
+	META(
 			EnumSet.of(CommonProperty.TYPE, CommonProperty.SPEC_VERSION, CommonProperty.ID, CommonProperty.CREATED,
 					CommonProperty.MODIFIED),
 			EnumSet.of(CommonProperty.CREATED_BY_REF, CommonProperty.REVOKED, CommonProperty.LABELS,

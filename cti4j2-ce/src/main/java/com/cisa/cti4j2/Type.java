@@ -45,7 +45,7 @@ public enum Type {
 	USER_ACCOUNT(Group.SCO, "account_type", "user_id", "account_login"),
 	WINDOWS_REGISTRY_KEY(Group.SCO, "key", "values"), X509_CERTIFICATE(Group.SCO, "hashes", "serial_number"), //
 //
-	LANGUAGE_CONTENT(Group.LANGUAGE), MARKING_DEFINITION(Group.MARKINGS), EXTENSION_DEFINITION(Group.EXTENSION),
+	LANGUAGE_CONTENT(Group.META), MARKING_DEFINITION(Group.MARKINGS), EXTENSION_DEFINITION(Group.EXTENSION),
 	BUNDLE(Group.BUNDLE);
 
 	private static final UUID SCO_NAMESPACE = UUID.fromString("00abedb4-aa42-466c-9c01-fed23315a9b7");
