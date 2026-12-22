@@ -329,6 +329,9 @@
 		}
 	},
 	"meta-language-content": {
+		"contents": {
+			"type": "flat_object"
+		}
 	},
 	"markings-marking-definition": {
 		"x_17e0445f_bef8_4a09_9af0_afa6def9fb62_created": {
